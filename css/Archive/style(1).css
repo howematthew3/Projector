@@ -1,0 +1,374 @@
+body{
+	background-color:white;
+}
+div#homeRows{
+	width:104%;
+}
+div#one{
+	background-image: url('../img/frontPage.jpg');
+	background-position: center;
+	background-size: cover;
+	height: 100vh; 
+	overflow: hidden;
+}
+div#two{
+	background-image: url('../img/Carosel Photos/2nd page background image -02-02.jpg');
+	background-position:center top;
+	background-size: cover;
+	height: 100vh; 
+	overflow: hidden;
+}
+img#carouselImg{
+	width:700px;
+}
+.carousel-cell {
+    height: 60vh;
+    width:700px;
+}
+.carousel{
+	height:60vh;
+	width:700px;
+	padding-left:15px;
+	margin-bottom: 50px;
+	margin-top:-20px;
+}
+.gallery:after {
+  content: 'flickity';
+  display: none; /* hide :after */
+}
+.gallery:before {
+  content: 'flickity';
+  display: none; /* hide :after */
+}
+/* position dots up a bit */
+.flickity-page-dots {
+  bottom: -35px;
+  padding-left:15px;
+}
+/* dots are lines */
+.flickity-page-dots .dot {
+  height: 4px;
+  width: 40px;
+  margin: 0;
+  border-radius: 0;
+}
+.flickity-page-dots .dot {
+  	opacity: 1;
+  	background-color: rgba(255,255,255, 0.4);
+}
+/* fill-in selected dot */
+.flickity-page-dots .dot.is-selected {
+  background: white;
+}
+.flickity-prev-next-button .arrow {
+  display: none;
+}
+.flickity-prev-next-button{
+	display: none;
+}
+div#three{
+	background-image: url('../img/newPhotos/FoodBank.jpg');
+	background-position: center;
+	background-size: cover;
+	height: 100vh;
+	overflow: hidden;
+}
+div#four{
+	background-color:transparent;
+	background-image: url('../img/Contact Form -04.jpg');
+	background-position: center;
+	background-size: cover;
+	height: 80vh;
+	overflow: hidden;
+}
+div#foot{
+	background-color:black;
+	height: 0vh; 
+	display:hidden;
+	overflow: hidden;
+
+}
+div#header{
+	color: white;
+	font-family: bebas;
+	margin-top: 1vh;
+	font-size: 7vh;
+	text-align: center;
+	top:0; 
+	left:0;
+	right:0;
+	position:fixed;
+	display:center-block;
+	width:100%;
+}
+.list-group li{
+	cursor: pointer;
+	background-color:rgba(0,0,0,0.5);
+	border:0px;
+	color:white; 
+}
+.list-group li a{
+	color:white;
+}
+div#menu{
+	margin: 0;
+	position: fixed; 
+	z-index:5; 
+	top:0; 
+	left:0; 
+	border:0; 
+	margin-left:15px; 
+	font-family: bebas;
+	margin-top: 8.3vh;
+	font-size: 4vh;
+}
+h1#about{
+	color: white;
+	font-family: bebas;
+	margin-top: 1vh;
+	font-size: 7vh;
+	text-align: center;
+}
+h1#amazonsmile{
+	color: white;
+	font-family: bebas;
+	margin-top: 1vh;
+	font-size: 7vh;
+	text-align: center;
+}
+h1#contact{
+	color: white;
+	background-color: transparent;
+	font-family: bebas;
+	margin-top: 1vh;
+	font-size: 7vh;
+	text-align: center;
+}
+h3{
+	color:white;
+}
+a#hamburger{
+	cursor: pointer;
+	position: fixed; 
+	z-index:6; 
+	top:0; 
+	left:0; 
+	border:0; 
+	margin-left:30px; 
+	color: white;
+	font-family: bebas;
+	margin-top: 2vh;
+	font-size: 6vh;
+}
+a#Donate{
+	cursor: pointer;
+	position: fixed; 
+	z-index:6; 
+	top:0; 
+	right:0; 
+	border:0; 
+	margin-right:30px; 
+	color: white;
+	font-family: bebas;
+	margin-top: 2vh;
+	font-size: 6vh;
+}
+img#logoBlack{
+	height:25%; 
+	width:auto;
+}
+a:hover{
+	color:white;
+}
+a{
+	margin-bottom: 20vh;
+	margin-top: 25vh;
+}
+div#slogan{
+	font-size: 4.2vh;
+	text-align: center;
+	font-family: caviarItalic;
+	color: white;
+}
+p{
+	text-align:center;
+	color: white;
+	font-size:3vh;
+	font-family: caviar;
+}
+html, body {
+    height: 100%;
+}
+html {
+    overflow-y: hidden;
+}
+body {
+    overflow-y: scroll;
+}
+a > img{
+		height: 25vh;
+}
+div#dental{
+	background-color:white;
+	margin-right:0;
+	margin-top:100px;
+}
+div#education{
+	background-color:white;
+	margin-right:0;
+	margin-top:100px;
+}
+div#food{
+	margin-top:100px;
+}
+h6{
+	font-size:3.5vh;
+	text-align:center;
+	height:10%;
+	margin-bottom:200px;
+	font-family:avenir;
+}
+div#dentalStatmentBorder{
+	border-style:solid;
+	border-color:black;
+	margin-top:50px;
+	margin-bottom:50px;
+	margin-right:5%;
+	margin-left:5%;
+	width:90%;
+}
+h6#dentalStatment{
+	height:50%;
+	font-family:avenir;
+}
+p#carouselText{
+	font-family: caviar;
+	font-size:3vh;
+	text-align:center;
+	color:white;
+	margin-left:15px;
+	padding-left:10px;
+	padding-right:10px;
+	margin-top:-10px;
+	background-color: rgba(0,0,0,0.4);
+}
+div#aSmile{
+	color:white;
+	font-family: caviar;
+	font-size:3vh;
+	text-align:center;
+	margin-left:15px;
+	padding-left:10px;
+	padding-right:10px;
+	background-color: rgba(0,0,0,0.4);
+}
+div#buttons{
+	padding-left:15px;
+}
+
+@media only screen and (max-width: 1000px) {
+	h6{
+
+		font-size:2vh;
+	}
+	h6#dentalStatment{
+		height: 30%;
+	}
+
+	div#one{
+		background-image: url('../img/newPhotos/mobile/frontPage.jpg');
+		background-position: center;
+		background-size: cover;
+		height: 100vh; 
+		overflow: auto;
+	}
+    div#three{
+		background-image: url('../img/newPhotos/mobile/FoodBank.jpg');
+		background-position: center;
+		background-size: cover;
+		height: 100vh; 
+		overflow: auto;
+	}
+	img#carouselImg{
+		width: 380px;
+	}
+	.carousel-cell {
+    	height: 250px;
+    	width: 380px;
+	}
+	.carousel{
+		margin-top:5vh;
+		height:250px;
+		width:380px;
+	}
+	a > img{
+		height: 15vh;
+	}
+	p{
+		font-size:2vh;
+	}
+	p#carouselText{
+		font-size:2vh;
+		padding-left:5px;
+		padding-right:5px;
+	}
+	h6{
+		margin-bottom:70px;
+	}
+	@media screen and (orientation:landscape) {
+		div#header, div#headerBlack{
+			font-size:8vh;
+		}
+		div#slogan{
+			font-size:7vh;
+		}
+		.carousel{
+			margin-top:10px;
+		}
+		p{
+			font-size:5vh;
+		}
+		p#carouselText{
+			font-size:2vh;
+		}
+		a#hamburger, a#Donate{
+			font-size:7vh;
+		}
+		div#menu{
+			margin-top:11.3vh;
+		}
+	}
+	@media only screen and (max-width: 750px) {
+	div#header{
+		margin-top:8vh;
+	}
+	div#slogan{
+		font-size:20px;
+	}
+	img#logoBlack{
+		height:90px;
+	}
+}
+}
+
+
+@font-face
+{
+font-family: bebas;
+src: url('fonts/BebasNeue.otf'); 
+}
+@font-face
+{
+font-family: caviar;
+src: url('fonts/CaviarDreams.ttf'); 
+}
+@font-face
+{
+font-family: caviarItalic;
+src: url('fonts/CaviarDreams_Italic.ttf'); 
+}
+@font-face
+{
+	font-family:avenir;
+	src: url('fonts/avenir.ttf');
+}
