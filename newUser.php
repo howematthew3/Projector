@@ -10,7 +10,7 @@
                         <label for="floatingInput">Email address</label> 
                     </div> 
                     <div class="form-floating"> 
-                        <input type="date" name="date" class="form-control" id="floatingBirthDate" placeholder="01/01/1992"> 
+                        <input type="date" name="date" class="form-control" id="floatingBirthDate"> 
                             <label for="floatingPassword">Birth Date</label>  
                     </div> 
                     <div class="form-floating"> 
