@@ -19,8 +19,10 @@ include "projectsComm.php";
     $endDate = DateTime::createFromFormat('m/d/Y', $resultArr[$i]['End Date']);
     //Need to add file upload ability
     echo "<div class='card' id=$i>
-            <h2 name='projectName' value='".$resultArr[$i]['Project Name']."'>".$resultArr[$i]['Project Name']."</h2><br>
+            <h2>'".$resultArr[$i]['Project Name']."'</h2><br>
             <form method='POST', action=''>
+                <input type='hidden' name='projectId' value='".$resultArr[$i]['ProjID']."'>
+                <input type='hidden' name='projectName' value='".$resultArr[$i]['Project Name']."'>
                 <label for='scope'>Scope:</label><br>
                 <input type='text' id='scope_$i' name='scope' value='".$resultArr[$i]['Scope']."'><br>
                 <label for='sdate'>Start Date:</label><br>

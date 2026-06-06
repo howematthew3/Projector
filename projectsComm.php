@@ -3,7 +3,7 @@ session_start();
         
     if($_SERVER['REQUEST_METHOD'] === 'POST' && isset($_POST['buttonId'])){
         //get program to update row based on button id fields
-        $criteria = $_POST['buttonId'] ?? '';
+        $criteria = $_POST['projectId'] ?? '';
         $scope = $_POST['scope'] ?? '';
         $sdate = $_POST['sdate'] ?? '';
         $edate = $_POST['edate'] ?? '';
@@ -13,7 +13,7 @@ session_start();
         $projName = $_POST['projectName'] ?? '';
         $formData = ["Action" => "updateProjectRow", "Criteria Column" => "ProjID", "Criteria" => $criteria, "New Data" => ["ProjID" => $criteria, "Project Name" => $projName, "Scope" => $scope, "Cost" => $cost, "Start Date" => $sdate, "End Date" => $edate, "Task Manager" => $aname, "Status" => $status]];      
         
-        $jsonString = json_encode($formData);
+        $jsonString = json_encode($formDatam);
 
         //need to convert so that we dont loose data format
         $base64Data = base64_encode(json_encode($formData));
@@ -22,9 +22,12 @@ session_start();
         $cmd= "\"$pyPath\" \"$scriptPath\" " . escapeshellarg($base64Data) . " 2>&1";
         //send the formatted form data to the .py commProgGetProjects.py so that it can communicate via ZMQ to the services 
         $reply=shell_exec($cmd);
+        $resultArr=json_decode(trim($reply), true);
+
 
         $_SESSION['cardLocation']=$_POST['buttonId'];
         $_SESSION['updatedProjMsg'] = "You have successfully updated your project";
+  
         header("Location: " . $_SERVER['PHP_SELF']);
         exit();
     }

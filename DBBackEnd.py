@@ -3,7 +3,7 @@ import duckdb
 import pandas as pd
 pd.set_option('display.max_columns', None)
 import csv
-import time
+from datetime import datetime
 #setup ZMQ
 
 context = zmq.Context()
@@ -62,8 +62,19 @@ def updateProjectRow(critCol, criteria, newData):
             if row[critCol] == criteria:
                 for colVal in row:
                     if colVal in newData:
-                        row[colVal] = newData[colVal]
-                        print(row[colVal])
+                        val = str(newData[colVal]).strip()
+
+                        # --- THE DYNAMIC DATE CASTING ---
+                        # Look for strings shaped like '2026-06-10'
+                        if len(val) == 10 and val[4] == '-' and val[7] == '-':
+                            try:
+                                d_obj = datetime.strptime(val, "%Y-%m-%d")
+                                val = d_obj.strftime("%m/%d/%Y").lstrip("0").replace("/0", "/")
+                            except ValueError:
+                                pass  # Not a valid date format, treat as standard text
+                        # ---------------------------------
+
+                        row[colVal] = val
             newFile.append(row)
     # write back to CSV
     with open('CData.csv', mode="w", encoding="utf-8-sig", newline='') as csvfile:
