@@ -21,6 +21,11 @@
 ?>
 <body>
 		<?php
+		//Start music
+   	 	$pythonPath = 'C:/Users/howem/anaconda3/python.exe'; //poiint this to your python exe
+    	$scrptPath = __DIR__ . '/musicComm.py';
+    	$cmd= "\"$pythonPath\" \"$scrptPath\"";
+		shell_exec($cmd);
 			//include "header.php";
 			include "login.php";
 			//include "footer.php";

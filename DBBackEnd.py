@@ -40,11 +40,19 @@ def pushUpdates(proj, criteria, targetColumn, newData):
         writer.writerows(newFile)
     socket.send_json({"Status": "Success", "Message": "Row Updated"})
 def addRow(new_data_dict):
+    #convert datetime
+    sdObj = datetime.strptime(new_data_dict['Start Date'], "%Y-%m-%d")
+    new_data_dict['Start Date'] = f"{sdObj.month}/{sdObj.day}/{sdObj.year}"
+
+    # Convert End Date
+    edObj = datetime.strptime(new_data_dict['End Date'], "%Y-%m-%d")
+    new_data_dict['End Date'] = f"{edObj.month}/{edObj.day}/{edObj.year}"
+
     # Appends a new row dictionary to the CSV
     with open('CData.csv', mode="a", encoding="utf-8-sig", newline='') as csvfile:
         writer = csv.DictWriter(csvfile, fieldnames=new_data_dict.keys())
         writer.writerow(new_data_dict)
-
+    print(new_data_dict)
     socket.send_json({"Status": "Success", "Message": "Row Added"})
 
 def loadState():

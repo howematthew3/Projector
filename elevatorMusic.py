@@ -1,9 +1,9 @@
 import zmq
-from playsound import playsound
+from playsound3 import playsound
 import threading
 
 # audio path
-SONG_PATH = "audio/ikoliks_aj-jazz-elevator-lounge-music-391978.mp3"
+SONG_PATH = "./ikoliks_aj-jazz-elevator-lounge-music-391978.mp3"
 
 # ZeroMQ setup
 context = zmq.Context()

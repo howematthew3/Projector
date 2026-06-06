@@ -1,9 +1,13 @@
 ﻿ProjID,Project Name,Scope,Cost,Start Date,End Date,Task Manager,Status
-1,Updated Project Name,Open all doors,$800,6/1/2026,6/18/2026,Daniel,Open
+1,Updated Project Name,Open all doors,$800,6/1/2026,6/18/2026,Samson,Open
 2,Updated Project Name,No its not a test,$500,6/10/2026,6/15/2026,Kevin,Open
-3,Updated Project Name,New Updated Info,$900,6/10/2026,6/15/2026,Albert,Open
+3,Updated Project Name,New Updated Info,$900 ,6/10/2026,6/15/2026,Albert,Open
 4,Updated Project Name,Dis the new scop,$900 ,6/10/2026,6/15/2026,Matthew,Closed
 5,Updated Project Name,Dis the new scop,$900 ,6/10/2026,6/15/2026,Matthew,Open
 6,Updated Project Name,Dis the new scop,$900 ,6/10/2026,6/15/2026,Matthew,Open
 7,Updated Project Name,Dis the new scop,$900 ,6/10/2026,6/15/2026,Matthew,Open
 8,Updated Project Name,Dis the new scop,$900 ,6/10/2026,6/15/2026,Matthew,Open
+9,Updated Project Name,Dis the new scope,$900 ,6/10/2026,6/15/2026,Matthew,Open
+10,First New Project,I am not sure but its new,$12 ,6/5/2026,7/1/2026,Jay,Open
+10,Second New Project,Test Number Projects,"$5,000 ",6/6/2026,6/24/2026,Fin,Open
+12,Test Fix Date,FIXED!,$32 ,6/4/2026,8/12/2026,GRACE,OPEN

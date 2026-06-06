@@ -1,18 +1,14 @@
 <?php
     session_start();
     if(!empty($_SESSION['isLoggedIn'])){
-        echo "Welcome " . htmlspecialchars($_SESSION['username']);
+        echo "<h3>Welcome " . htmlspecialchars($_SESSION['username']);
     }else{
         header("Location: http://localhost");
         exit();
     }
-    include "indexPages.php";
-    //This is a stand in for the data i will get from the py 
-    $proj=array(
-        array("Project 1", "Defualt Scope", "06/01/2026", "06/04/2026", "open", "Matthew"),
-        array("Project 2", "Defualt Scope", "06/08/2026", "06/10/2026", "closed", "Matthew"),
-        array("Project 3", "Defualt Scope", "06/14/2026", "06/15/2026", "open", "Matthew"),
-    );
+
+include "indexPages.php";
+include "projectsComm.php";
     //get projects from DB
     //filter only within current month
     //display as cards with day dividers aka 
@@ -20,33 +16,50 @@
     $endMonth = (new DateTime())->modify('+1 month')->modify('first day of this month');
     $interval = new DateInterval('P1D');
     $period = new DatePeriod($startDate, $interval, $endMonth);
-
+    echo "<h1>Schedule View";
     foreach($period as $day){
-        echo $day->format('m/d/Y') . "<br>";
-        foreach($proj as $row)
-        if($day->format('m/d/Y')===$row[2])
+        echo "<span> <H2 class='date'>------------------------------------------------". $day->format('m/d/Y') . "------------------------------------------------</H1></span><br>";
+        for($i=0; $i<count($resultArr);$i++){
+            $projStartDate = DateTime::createFromFormat('m/d/Y', $resultArr[$i]['Start Date']);
+            $projEndDate = DateTime::createFromFormat('m/d/Y', $resultArr[$i]['End Date']);
+            if($day->format('m/d/Y')===$projStartDate->format('m/d/Y'))
             {
-                $i=(int)$row;
-                echo "<div class='card' id=$i>
-                
-            <p>".$row[0]."</p><br>
-            <form>
-                <label for='scope'>Scope:</label><br>
-                <input type='text' id='scope_$i' name='scope' value='".$row[1]."'><br>
-                <label for='sdate'>Start Date:</label><br>
-                <input type='text' id='sdate' name='sdate' value=".$row[2]."><br><br>
-                <label for='edate'>End Date:</label><br>
-                <input type='text' id='edate' name='edate' value=".$row[3]."><br><br>
-                <label for='status'>Project Status:</label><br>
-                <input type='text' id='status' name='edate' value=".$row[4]."><br><br>
-                <label for='assigned'>To Do Person:</label><br>
-                <input type='text' id='addigned' name='aname' value=".$row[5]."><br><br>
-                <button type='button' class='btn btn-primary' >Upload File</button>
-                <button type='button' class='btn btn-primary' data-bs-toggle='collapse' data-bs-target='#msg_$i'>Submit</button>
-                <div class='collapse' id='msg_$i'>You have submitted your project updates</div>
-            </form> 
-        </div><br>";
+                    echo "<div class='card' id='$i'>
+                    
+                    <H2>".$resultArr[$i]['Project Name']."</H2><br>
+                    <form>
+                        <label for='scope'>Scope:</label><br>
+                        <input readonly class='form-control-plaintext' type='text' id='scope_$i' name='scope' value='".$resultArr[$i]['Scope']."'><br>
+                        <label for='edate'>End Date:</label><br>
+                        <input readonly class='form-control-plaintext' type='text' id='edate' name='edate' value='".$projEndDate->format('Y-m-d')."'><br><br>
+                        <label for='status'>Project Status:</label><br>
+                        <input readonly class='form-control-plaintext' type='text' id='status_$i' name='status' value='".$resultArr[$i]['Status']."'><br><br>
+                        <label for='assigned'>To Do Person:</label><br>
+                        <input readonly class='form-control-plaintext' type='text' id='addigned' name='aname' value='".$resultArr[$i]['Task Manager']."'><br><br>
+                        <label for='cost'>Cost:</label><br>
+                        <input readonly class='form-control-plaintext' type='text' id='cost_$i' name='cost' value='".$resultArr[$i]['Cost']."'><br><br>
+                    </form> 
+                </div><br>";
             }
+        }
     }
-
+    echo'<a href=".." class="previous">&laquo; Previous</a>';
 ?>
+<script>
+    const projects = Array.from(document.querySelectorAll('[class="card"]')).map(item=>item.id);
+    for(let i=0; i<projects.length; i++){
+        const card = document.getElementById(i);
+        if(card){
+
+            if(card.querySelector(`[id='status_${i}']`).value.toLowerCase()==="open"){
+                card.style.backgroundColor="green";
+            }
+            if(card.querySelector(`[id='status_${i}']`).value.toLowerCase()==="closed"){
+                card.style.backgroundColor="grey";
+            }
+            if(card.querySelector(`[id='status_${i}']`).value.toLowerCase()==="new"){
+                card.style.backgroundColor="yellow";
+            }
+        }
+    }
+</script>

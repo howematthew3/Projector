@@ -16,7 +16,7 @@ socket.connect("tcp://localhost:49155")
 #testPackage={"Action": "loadState"}
 
 #this is a test for updateProjRow
-testPackage={"Action": "updateProjectRow", "Criteria Column": "ProjID", "Criteria": "2", "New Data":{"ProjID": "2", "Project Name": "Updated Project Name", "Scope": "Dis the new scope", "Cost": "$900", "Start Date": "06/10/2026", "End Date": "06/15/2026", "Task Manager": "Matthew", "Status": "Open" }}
+testPackage={"Action":"addRow" ,"New Data":{"ProjID": "9", "Project Name": "Updated Project Name", "Scope": "Dis the new scope", "Cost": "$900", "Start Date": "06/10/2026", "End Date": "06/15/2026", "Task Manager": "Matthew", "Status": "Open" }}
 
 socket.send_json(testPackage)
 

@@ -1,24 +1,34 @@
 import os
 import zmq
+from pathlib import Path
 
 context = zmq.Context()
 socket = context.socket(zmq.REP)
-socket.bind("tcp://localhost:5553")
+socket.bind("tcp://localhost:55553")
 
-fileDir="./files"
-os.makedirs(fileDir,exist_ok=True)
-#receive binary data while the other end is sending
+fileDir = Path("./files")
+fileDir.mkdir(parents=True, exist_ok=True)
+
+print("Receiver listening on port 55553...")
+
 while True:
-    request = socket.recv_multipart()
-    fileName=request[0]
-    chunk=request[1]
-    fileName=fileName.decode("utf-8")
-    chunk=chunk.decode("utf-8")
-    filePath=os.path.join(fileDir,fileName)
+    try:
+        # 1. Receive the filename string
+        filename = socket.recv_string()
 
-    if chunk==b"":
-        socket.send_string("File Received, Complete")
-        continue
-    with open(filePath, "ab") as f:
-        f.write(chunk)
-    socket.send_string("Receiving")
+        # 2. Receive the raw file bytes
+        file_bytes = socket.recv()
+
+        # 3. Create the full destination path
+        destination_path = fileDir / filename
+
+        # 4. Save the binary data to the destination folder
+        with open(destination_path, "wb") as f:
+            f.write(file_bytes)
+
+        # 5. Confirm success
+        socket.send_string(f"File '{filename}' Uploaded Successfully")
+
+    except Exception as e:
+        # If something breaks, notify the client so it doesn't hang forever
+        socket.send_string(f"Server Error: {str(e)}")
